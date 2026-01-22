@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#222;--accent:#4f7cff}
+[data-theme=dark]{--bg:#0f172a;--card:#1e293b;--text:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:system-ui;height:100vh}
+.grid{display:grid;grid-template:
+"head head" 9vh
+"side main" 1fr
+/240px 1fr;gap:14px;padding:14px}
+.card{background:var(--card);border-radius:14px;
+padding:14px;box-shadow:0 6px 18px #0002}
+.head{display:flex;justify-content:space-between;align-items:center}
+.side div{padding:8px;border-radius:8px}
+.side div:hover{background:var(--accent);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+button{background:var(--accent);color:#fff;
+border:0;padding:6px 14px;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="grid">
+<div class="card head">
+<b>Admin Dashboard</b>
+<button id="t">Theme</button>
+</div>
+
+<div class="card side">
+<div>Dashboard</div><div>Users</div><div>Reports</div>
+</div>
+
+<div class="main">
+<div class="stats">
+<div class="card">Users<br><b>124</b></div>
+<div class="card">Sales<br><b>$980</b></div>
+<div class="card">Visits<br><b>3.2K</b></div>
+</div>
+</div>
+</div>
+
+<script>
+let th=localStorage.th||"light";
+document.body.dataset.theme=th;
+t.onclick=()=>{
+th=th=="light"?"dark":"light";
+document.body.dataset.theme=th;
+localStorage.th=th;
+};
+</script>
+
+</body>
+</html>
